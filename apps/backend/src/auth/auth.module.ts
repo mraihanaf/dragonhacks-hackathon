@@ -8,6 +8,6 @@ import { PrismaService } from 'src/prisma/prisma.service';
   imports: [PrismaModule],
   controllers: [AuthController],
   providers: [AuthService, PrismaService],
-  exports: [AuthService]
+  exports: [AuthService],
 })
 export class AuthModule {}

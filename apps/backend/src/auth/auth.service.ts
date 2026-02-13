@@ -11,9 +11,7 @@ export class AuthService implements OnModuleInit {
   private readonly logger = new Logger(AuthService.name);
   private readonly _instance: ReturnType<typeof betterAuth>;
 
-  constructor(
-    private readonly prismaService: PrismaService,
-  ) {
+  constructor(private readonly prismaService: PrismaService) {
     const baseConfig: ReturnType<typeof createAuthBaseConfig> =
       createAuthBaseConfig({
         phoneNumber: {

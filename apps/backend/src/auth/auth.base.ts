@@ -27,6 +27,14 @@ export function createAuthBaseConfig(overrides?: AuthBaseOverrides) {
       enabled: true,
     },
 
+    socialProviders: {
+      google: {
+        enabled: true,
+        clientId: process.env.GOOGLE_CLIENT_ID as string,
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      }
+    },
+
     plugins: [
       phoneNumber(overrides?.phoneNumber),
       ...(process.env.NODE_ENV === 'development' ? [openAPI()] : []),
