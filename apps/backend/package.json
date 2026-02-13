@@ -30,6 +30,8 @@
     "@nestjs/platform-express": "^11.0.1",
     "@orpc/json-schema": "^1.13.5",
     "@orpc/nest": "^1.13.5",
+    "@orpc/openapi": "^1.13.5",
+    "@orpc/server": "^1.13.5",
     "@orpc/zod": "^1.13.5",
     "@prisma/adapter-better-sqlite3": "^7.4.0",
     "@prisma/client": "^7.4.0",
