@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import {
   DeleteObjectCommand,
   GetObjectCommand,
+  PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -22,6 +23,23 @@ export class StorageService {
       },
       forcePathStyle: true,
     });
+  }
+
+  async getPresignedUploadUrl({
+    key,
+    contentType,
+    expiresIn = 300,
+  }: {
+    key: string;
+    contentType?: string;
+    expiresIn?: number;
+  }) {
+    const command = new PutObjectCommand({
+      Key: key,
+      Bucket: this.bucket,
+      ...(contentType && { ContentType: contentType }),
+    });
+    return await getSignedUrl(this.s3, command, { expiresIn });
   }
 
   async getPresignedDownloadUrl({

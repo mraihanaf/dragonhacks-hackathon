@@ -1,4 +1,5 @@
-import { Controller, Get, Header } from '@nestjs/common';
+import { Controller, Get, Header, Req } from '@nestjs/common';
+import type { Request } from 'express';
 import { ReferenceService } from './reference.service';
 
 @Controller()
@@ -7,11 +8,15 @@ export class ReferenceController {
 
   @Get()
   @Header('Content-Type', 'text/html')
-  scalar() {
+  scalar(@Req() req: Request) {
+    const protocol = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || 'http';
+    const host = req.headers['host'] ?? 'localhost:3000';
+    const baseHref = `${protocol}://${host}/`;
     return `
         <!doctype html>
         <html>
         <head>
+            <base href="${baseHref}" />
             <title>ORPC Playground</title>
             <meta charset="utf-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
