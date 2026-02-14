@@ -13,7 +13,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export function SignInForm() {
+type SignInFormProps = {
+  callbackUrl?: string;
+};
+
+export function SignInForm({ callbackUrl = "/discover" }: SignInFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -26,21 +30,21 @@ export function SignInForm() {
     const { error: signInError } = await authClient.signIn.email({
       email,
       password,
-      callbackURL: "/discover",
+      callbackURL: callbackUrl,
     });
     setLoading(false);
     if (signInError) {
       setError(signInError.message ?? "Sign in failed");
       return;
     }
-    window.location.href = "/discover";
+    window.location.href = callbackUrl;
   };
 
   const handleGoogleSignIn = () => {
     setError(null);
     authClient.signIn.social({
       provider: "google",
-      callbackURL: "/discover",
+      callbackURL: callbackUrl,
     });
   };
 
@@ -90,7 +94,15 @@ export function SignInForm() {
         </Button>
 
         <Button variant="secondary" className="w-full" asChild>
-          <Link href="/signin/phone">Sign in with phone number</Link>
+          <Link
+            href={
+              callbackUrl && callbackUrl !== "/discover"
+                ? `/signin/phone?callbackUrl=${encodeURIComponent(callbackUrl)}`
+                : "/signin/phone"
+            }
+          >
+            Sign in with phone number
+          </Link>
         </Button>
       </CardContent>
     </Card>

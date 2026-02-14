@@ -33,10 +33,10 @@ export default async function DiscoverPage({
             pathway
           </div>
           <h1 className="mb-3 text-3xl font-bold tracking-tight text-zinc-900 dark:text-white sm:text-4xl">
-            Discover Campus Life
+            Discover Events
           </h1>
           <p className="max-w-2xl text-base text-zinc-500 dark:text-zinc-400">
-            Explore popular hackathons near you, browse by study group, or check
+            Explore popular events and competitions, browse by category, or check
             out community workshops happening this week.
           </p>
         </section>

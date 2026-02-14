@@ -1,5 +1,5 @@
 import { oc } from "@orpc/contract"
-import { createAnnouncementInputSchema } from "./announcement.schema"
+import { createAnnouncementInputSchema, getByEventIdInputSchema, getByEventIdOutputSchema } from "./announcement.schema"
 
 const create = oc.route({
     path: "/events/{eventId}/announcements",
@@ -7,6 +7,13 @@ const create = oc.route({
     tags: ["Announcements"],
 }).input(createAnnouncementInputSchema)
 
+const getByEventId = oc.route({
+    path: "/events/{eventId}/announcements",
+    method: "GET",
+    tags: ["Announcements"],
+}).input(getByEventIdInputSchema).output(getByEventIdOutputSchema)
+
 export const announcementsContract = {
-    create
+    create,
+    getByEventId,
 }

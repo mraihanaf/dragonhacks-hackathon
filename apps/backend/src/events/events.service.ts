@@ -260,7 +260,7 @@ export class EventsService {
       try {
         await this.storage.deleteObject({ key: event.bannerMediaKey });
       } catch {
-        // ignore S3 errors
+      // s3 wrr
       }
     }
     await this.prisma.event.delete({ where: { id } });

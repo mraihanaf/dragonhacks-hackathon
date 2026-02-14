@@ -77,12 +77,12 @@ export function OtpVerificationWizard({
     }
     setStep(3);
     onSuccess?.();
-    router.push("/discover");
+    if (!onSuccess) router.push("/discover");
   };
 
   const handleSuccessRedirect = () => {
     onSuccess?.();
-    router.push("/discover");
+    if (!onSuccess) router.push("/discover");
   };
 
   if (step === 1) {

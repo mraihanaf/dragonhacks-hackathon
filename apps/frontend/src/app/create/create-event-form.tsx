@@ -1,23 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState, useEffect } from "react";
 import {
   Globe,
-  MapPin,
   FileText,
   Tag,
   Users,
   Camera,
   ChevronDown,
+  Link2,
 } from "lucide-react";
-import type { CreateEventPayload } from "@/types/events";
+import type { EventCategory, EventType, EventVisibility } from "@/types/events";
 import {
   EVENT_CATEGORIES,
   EVENT_TYPES,
   EVENT_VISIBILITY,
-  LOCATION_TYPES,
 } from "@/types/events";
+import { client } from "@/lib/orpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -49,28 +50,28 @@ function getTimezoneLabel() {
 }
 
 export function CreateEventForm() {
+  const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [coverPreview, setCoverPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [form, setForm] = useState<CreateEventPayload>({
+  const [form, setForm] = useState({
     name: "",
     description: "",
     startAt: "",
     endAt: "",
     bannerUrl: "",
     locationUrl: "",
-    locationType: "ONLINE",
     requireApproval: false,
     capacity: 50,
-    visibility: "PUBLIC",
-    category: "TECH",
-    type: "SEMINAR",
+    visibility: "PUBLIC" as EventVisibility,
+    category: "TECH" as EventCategory,
+    type: "SEMINAR" as EventType,
   });
 
-  const update = <K extends keyof CreateEventPayload>(
+  const update = <K extends keyof typeof form>(
     key: K,
-    value: CreateEventPayload[K]
+    value: (typeof form)[K]
   ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     setError(null);
@@ -101,24 +102,42 @@ export function CreateEventForm() {
     setError(null);
     setLoading(true);
     try {
-      const startAt = form.startAt ? new Date(form.startAt).toISOString() : "";
-      const endAt = form.endAt ? new Date(form.endAt).toISOString() : "";
       if (!form.name.trim()) {
         setError("Event name is required.");
         setLoading(false);
         return;
       }
-      if (!startAt || !endAt) {
+      const startDate = form.startAt ? new Date(form.startAt) : null;
+      const endDate = form.endAt ? new Date(form.endAt) : null;
+      if (!startDate || !endDate || isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
         setError("Start and end time are required.");
         setLoading(false);
         return;
       }
-      if (!form.locationUrl.trim()) {
-        setError("Location or URL is required.");
+      if (startDate >= endDate) {
+        setError("End time must be after start time.");
         setLoading(false);
         return;
       }
-      window.location.href = "/discover?created=1";
+      if (!form.locationUrl.trim()) {
+        setError("Link or address is required.");
+        setLoading(false);
+        return;
+      }
+      await client.events.create({
+        name: form.name.trim(),
+        description: form.description?.trim() || null,
+        startAt: startDate,
+        endAt: endDate,
+        bannerMediaKey: null,
+        locationUrl: form.locationUrl.trim(),
+        requireApproval: form.requireApproval,
+        capacity: form.capacity,
+        visibility: form.visibility,
+        category: form.category,
+        type: form.type,
+      });
+      router.push("/discover?created=1");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create event.");
     } finally {
@@ -190,7 +209,7 @@ export function CreateEventForm() {
               <select
                 value={form.visibility}
                 onChange={(e) =>
-                  update("visibility", e.target.value as CreateEventPayload["visibility"])
+                  update("visibility", e.target.value as EventVisibility)
                 }
                 className="w-[120px] border-0 bg-transparent py-0 text-sm text-zinc-800 outline-none focus:ring-0 dark:text-zinc-200"
               >
@@ -257,10 +276,10 @@ export function CreateEventForm() {
 
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
-              <MapPin className="h-4 w-4 shrink-0" />
+              <Link2 className="h-4 w-4 shrink-0" />
               <Input
-                type="text"
-                placeholder="Add Event Location"
+                type="url"
+                placeholder="Meeting link or Google Maps link (e.g. Zoom, Google Meet)"
                 value={form.locationUrl}
                 onChange={(e) => update("locationUrl", e.target.value)}
                 className={inputClass}
@@ -268,25 +287,8 @@ export function CreateEventForm() {
               />
             </div>
             <p className="pl-6 text-xs text-zinc-500 dark:text-zinc-400">
-              Offline location or virtual link
+              Paste a meeting link (e.g. Zoom, Google Meet) or a Google Maps link. We&apos;ll automatically detect whether it&apos;s online or in-person.
             </p>
-            <div className="mt-2 flex gap-2 pl-6">
-              {LOCATION_TYPES.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => update("locationType", t)}
-                  className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-medium transition",
-                    form.locationType === t
-                      ? "bg-violet-500/30 text-violet-800 dark:text-violet-200 dark:bg-violet-500/30"
-                      : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10"
-                  )}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div className="flex items-start gap-2 text-zinc-500 dark:text-zinc-400">
@@ -359,7 +361,7 @@ export function CreateEventForm() {
               <select
                 value={form.category}
                 onChange={(e) =>
-                  update("category", e.target.value as CreateEventPayload["category"])
+                  update("category", e.target.value as EventCategory)
                 }
                 className={cn(selectClass, "w-full")}
                 style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%239ca3af\' stroke-width=\'2\'%3E%3Cpath d=\'m6 9 6 6 6-6\'/%3E%3C/svg%3E")' }}
@@ -376,7 +378,7 @@ export function CreateEventForm() {
               <select
                 value={form.type}
                 onChange={(e) =>
-                  update("type", e.target.value as CreateEventPayload["type"])
+                  update("type", e.target.value as EventType)
                 }
                 className={cn(selectClass, "w-full")}
                 style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%239ca3af\' stroke-width=\'2\'%3E%3Cpath d=\'m6 9 6 6 6-6\'/%3E%3C/svg%3E")' }}

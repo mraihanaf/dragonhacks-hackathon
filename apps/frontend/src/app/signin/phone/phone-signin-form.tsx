@@ -13,7 +13,11 @@ import {
 } from "@/components/ui/card";
 import { OtpVerificationWizard } from "@/components/auth/otp-verification-wizard";
 
-export function PhoneSignInForm() {
+type PhoneSignInFormProps = {
+  callbackUrl?: string;
+};
+
+export function PhoneSignInForm({ callbackUrl = "/discover" }: PhoneSignInFormProps) {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [showWizard, setShowWizard] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -53,7 +57,7 @@ export function PhoneSignInForm() {
         phoneNumber={normalizedPhone}
         initialStep={2}
         onSuccess={() => {
-          window.location.href = "/discover";
+          window.location.href = callbackUrl;
         }}
       />
     );

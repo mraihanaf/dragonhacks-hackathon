@@ -8,12 +8,12 @@ import {
   ChevronRight,
   UserCircle,
   Settings,
-  Megaphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CopyLinkButton } from "./copy-link-button";
 import { OrganizerRegistrations } from "./organizer-registrations";
+import { AnnouncementsSection } from "./announcements-section";
 import type { EventDetail } from "@/types/events";
 import type { EventPerson } from "@/types/events";
 
@@ -226,18 +226,7 @@ export function EventDetailOrganizerView({
               </div>
             </div>
 
-            <section>
-              <h2 className="mb-3 text-lg font-semibold">Announcements</h2>
-              <div className="rounded-lg border border-dashed border-border bg-muted/30 px-4 py-6 text-center">
-                <Megaphone className="mx-auto h-10 w-10 text-muted-foreground" />
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Announcements coming soon.
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Create and manage event announcements here.
-                </p>
-              </div>
-            </section>
+            <AnnouncementsSection eventId={eventId} isOrganizer={true} />
 
             <section>
               <h2 className="mb-3 text-lg font-semibold">Participants</h2>

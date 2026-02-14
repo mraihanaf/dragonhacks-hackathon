@@ -22,6 +22,8 @@ import {
 import { CopyLinkButton } from "./copy-link-button";
 import { EventDetailRegistration } from "./event-detail-registration";
 import { EventDetailOrganizerView } from "./event-detail-organizer-view";
+import { EventDetailSkeleton } from "./event-detail-skeleton";
+import { AnnouncementsSection } from "./announcements-section";
 import type { EventDetail } from "@/types/events";
 import type { EventPerson } from "@/types/events";
 
@@ -122,23 +124,7 @@ export function EventDetailContent({ id }: { id: string }) {
   );
 
   if (query.isPending) {
-    return (
-      <div className="min-h-screen bg-background text-foreground">
-        <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <Button variant="ghost" size="icon" asChild>
-              <Link href="/discover" aria-label="Back">
-                <ArrowLeft className="h-5 w-5" />
-              </Link>
-            </Button>
-            <ThemeToggle />
-          </div>
-        </header>
-        <main className="mx-auto max-w-6xl px-4 py-8">
-          <p className="text-muted-foreground">Loading event…</p>
-        </main>
-      </div>
-    );
+    return <EventDetailSkeleton />;
   }
 
   if (query.isError || !query.data) {
@@ -343,6 +329,8 @@ export function EventDetailContent({ id }: { id: string }) {
                 />
               </CardContent>
             </Card>
+
+            <AnnouncementsSection eventId={data.id} isOrganizer={false} />
 
             {event.description && (
               <section className="space-y-2">

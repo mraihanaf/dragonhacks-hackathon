@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Users, Ticket } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { QRCodeSVG } from "qrcode.react";
@@ -38,6 +39,7 @@ export function EventDetailRegistration({
   userRegistration,
   onRegistrationChange,
 }: Props) {
+  const router = useRouter();
   const queryClient = useQueryClient();
   const [joinSuccessOpen, setJoinSuccessOpen] = useState(false);
   const [ticketDialogOpen, setTicketDialogOpen] = useState(false);
@@ -57,8 +59,18 @@ export function EventDetailRegistration({
       setJoinSuccessOpen(true);
       invalidate();
     },
-    onError: (err: { message?: string }) => {
-      setError(err?.message ?? "Failed to join");
+    onError: (err: { message?: string; status?: number }) => {
+      const msg = err?.message ?? "";
+      const isUnauthorized =
+        err?.status === 401 ||
+        msg.toUpperCase().includes("UNAUTHORIZED") ||
+        msg.toLowerCase().includes("unauthorized");
+      if (isUnauthorized) {
+        const callbackUrl = `/events/${eventId}`;
+        router.push(`/signin?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+        return;
+      }
+      setError(msg || "Failed to join");
     },
   });
 

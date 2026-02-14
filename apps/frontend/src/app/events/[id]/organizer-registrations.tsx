@@ -36,7 +36,7 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
 
   const { data, isPending, isError } = useQuery(
     orpc.events.registrations.getAllRegistrationsByEventId.queryOptions({
-      input: { eventId, limit: 100 },
+      input: { eventId, limit: 50 },
     })
   );
 

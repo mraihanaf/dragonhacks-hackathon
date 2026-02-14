@@ -49,9 +49,8 @@ export default function Home() {
             <span className="text-gradient">journey.</span>
           </h1>
           <p className="mb-6 max-w-2xl text-base font-light leading-relaxed text-zinc-500 dark:text-zinc-400 md:mb-7 md:text-lg lg:text-xl">
-            Discover workshops, hackathons, and networking events tailored for
-            students. Build your portfolio and meet your future co-founders
-            today.
+            Discover workshops, hackathons, and educational events tailored for
+            students. Explore new skills and opportunities.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Button

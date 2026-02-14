@@ -142,6 +142,7 @@ model Event {
 
   eventOrganizers EventOrganizer[]
   eventRegistration EventRegistration[]
+  announcements Announcement[]
 
 }
 
@@ -177,4 +178,16 @@ model EventRegistration {
   @@index([eventId, status])
 }
 
+model Announcement {
+  id        String   @id @default(cuid())
 
+  eventId String
+  event   Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  title   String
+  content String
+
+  createdAt DateTime @default(now())
+
+  @@index([eventId])
+}

@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { orpc } from "@/lib/orpc";
 import { Button } from "@/components/ui/button";
 import { EventCard } from "./event-card";
+import { EventCardSkeleton } from "./event-card-skeleton";
 import { CategoryCard } from "./category-card";
 import type { EventItem } from "@/types/events";
 import type { EventCategory } from "@/types/events";
@@ -57,7 +58,7 @@ export function DiscoverEvents({
 
   const countsQuery = useQuery(
     orpc.events.getAll.queryOptions({
-      input: { limit: 100 },
+      input: { limit: 50 },
     })
   );
 
@@ -84,10 +85,10 @@ export function DiscoverEvents({
               </p>
             </div>
           </div>
-          <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 py-12 text-center dark:border-white/10 dark:bg-white/5">
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Loading events…
-            </p>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <EventCardSkeleton key={i} />
+            ))}
           </div>
         </section>
         <section>
@@ -124,7 +125,7 @@ export function DiscoverEvents({
           </div>
           <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/50 py-12 text-center dark:border-white/10 dark:bg-white/5">
             <p className="text-sm text-zinc-600 dark:text-zinc-300">
-              Could not load events. Is the backend running?
+              Network Error. Please try again later.
             </p>
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
               {listQuery.error?.message ?? "Unknown error"}
