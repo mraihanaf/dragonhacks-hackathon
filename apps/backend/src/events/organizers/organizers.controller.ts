@@ -21,8 +21,12 @@ export class OrganizersController {
         );
         if (result === 'event_not_found') throw new ORPCError('NOT_FOUND');
         if (result === 'forbidden') throw new ORPCError('FORBIDDEN');
-        if (result === 'user_not_found') throw new ORPCError('NOT_FOUND', { message: 'User not found' });
-        if (result === 'already_organizer') throw new ORPCError('BAD_REQUEST', { message: 'User is already an organizer' });
+        if (result === 'user_not_found')
+          throw new ORPCError('NOT_FOUND', { message: 'User not found' });
+        if (result === 'already_organizer')
+          throw new ORPCError('BAD_REQUEST', {
+            message: 'User is already an organizer',
+          });
       });
   }
 
@@ -38,7 +42,10 @@ export class OrganizersController {
         );
         if (result === 'event_not_found') throw new ORPCError('NOT_FOUND');
         if (result === 'forbidden') throw new ORPCError('FORBIDDEN');
-        if (result === 'cannot_remove_owner') throw new ORPCError('FORBIDDEN', { message: 'Cannot remove event owner' });
+        if (result === 'cannot_remove_owner')
+          throw new ORPCError('FORBIDDEN', {
+            message: 'Cannot remove event owner',
+          });
         if (result === 'not_found') throw new ORPCError('NOT_FOUND');
       });
   }

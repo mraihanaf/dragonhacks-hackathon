@@ -13,9 +13,10 @@ export default async function SignInPage({
   searchParams: Promise<{ callbackUrl?: string }>;
 }) {
   const params = await searchParams;
-  const callbackUrl = params.callbackUrl?.trim() && params.callbackUrl.startsWith("/")
-    ? params.callbackUrl
-    : "/discover";
+  const callbackUrl =
+    params.callbackUrl?.trim() && params.callbackUrl.startsWith("/")
+      ? params.callbackUrl
+      : "/discover";
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-[#fdfdfd] px-6 py-12 dark:bg-[#0a0a0a]">

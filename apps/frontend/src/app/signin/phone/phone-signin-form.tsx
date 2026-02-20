@@ -17,7 +17,9 @@ type PhoneSignInFormProps = {
   callbackUrl?: string;
 };
 
-export function PhoneSignInForm({ callbackUrl = "/discover" }: PhoneSignInFormProps) {
+export function PhoneSignInForm({
+  callbackUrl = "/discover",
+}: PhoneSignInFormProps) {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [showWizard, setShowWizard] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -48,8 +50,11 @@ export function PhoneSignInForm({ callbackUrl = "/discover" }: PhoneSignInFormPr
     setShowWizard(true);
   };
 
-  const normalizedPhone =
-    phoneNumber.startsWith("+") ? phoneNumber : phoneNumber ? `+${phoneNumber}` : "";
+  const normalizedPhone = phoneNumber.startsWith("+")
+    ? phoneNumber
+    : phoneNumber
+      ? `+${phoneNumber}`
+      : "";
 
   if (showWizard && normalizedPhone) {
     return (
@@ -68,7 +73,8 @@ export function PhoneSignInForm({ callbackUrl = "/discover" }: PhoneSignInFormPr
       <CardHeader>
         <CardTitle>Sign in with phone</CardTitle>
         <CardDescription>
-          Enter your phone number. We&apos;ll send you a one-time code to sign in.
+          Enter your phone number. We&apos;ll send you a one-time code to sign
+          in.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

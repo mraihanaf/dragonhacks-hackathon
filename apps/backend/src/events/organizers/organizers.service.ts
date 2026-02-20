@@ -32,7 +32,17 @@ export class OrganizersService {
     return user?.id ?? null;
   }
 
-  async addOrganizer(eventId: string, identifier: string, callerUserId: string): Promise<'ok' | 'event_not_found' | 'forbidden' | 'user_not_found' | 'already_organizer'> {
+  async addOrganizer(
+    eventId: string,
+    identifier: string,
+    callerUserId: string,
+  ): Promise<
+    | 'ok'
+    | 'event_not_found'
+    | 'forbidden'
+    | 'user_not_found'
+    | 'already_organizer'
+  > {
     const event = await this.prisma.event.findUnique({
       where: { id: eventId },
     });
@@ -55,7 +65,13 @@ export class OrganizersService {
     return 'ok';
   }
 
-  async removeOrganizer(eventId: string, userId: string, callerUserId: string): Promise<'ok' | 'event_not_found' | 'forbidden' | 'cannot_remove_owner' | 'not_found'> {
+  async removeOrganizer(
+    eventId: string,
+    userId: string,
+    callerUserId: string,
+  ): Promise<
+    'ok' | 'event_not_found' | 'forbidden' | 'cannot_remove_owner' | 'not_found'
+  > {
     const event = await this.prisma.event.findUnique({
       where: { id: eventId },
     });

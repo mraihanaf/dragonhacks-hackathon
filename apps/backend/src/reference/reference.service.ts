@@ -12,7 +12,9 @@ export class ReferenceService {
   spec() {
     const baseUrl =
       process.env.APP_URL ||
-      (process.env.PORT ? `http://localhost:${process.env.PORT}` : 'http://localhost:3000');
+      (process.env.PORT
+        ? `http://localhost:${process.env.PORT}`
+        : 'http://localhost:3000');
     return this.openapiGenerator.generate(contract, {
       info: {
         title: 'Backend',

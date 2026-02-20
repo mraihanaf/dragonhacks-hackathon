@@ -6,9 +6,7 @@ import { Button } from "@/components/ui/button";
 export function CopyLinkButton({ path }: { path: string }) {
   const handleCopy = () => {
     const url =
-      typeof window !== "undefined"
-        ? `${window.location.origin}${path}`
-        : path;
+      typeof window !== "undefined" ? `${window.location.origin}${path}` : path;
     navigator.clipboard.writeText(url);
   };
   return (

@@ -1,16 +1,12 @@
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export function EventCardSkeleton({
-  className,
-}: {
-  className?: string;
-}) {
+export function EventCardSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
         "flex gap-4 rounded-2xl border border-zinc-200/80 bg-white p-4 dark:border-white/10 dark:bg-zinc-900/50",
-        className
+        className,
       )}
     >
       <Skeleton className="h-20 w-20 shrink-0 rounded-xl" />

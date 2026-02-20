@@ -1,7 +1,7 @@
 const API_BASE =
   typeof window !== "undefined"
-    ? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"
-    : process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+    ? (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001")
+    : (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001");
 
 export function getApiBaseUrl() {
   return API_BASE;
@@ -13,7 +13,7 @@ export type EventDetail = import("@/types/events").EventDetail;
 
 export async function getEventById(
   id: string,
-  options?: { signal?: AbortSignal }
+  options?: { signal?: AbortSignal },
 ): Promise<EventDetail> {
   const res = await fetch(`${API_BASE}/events/${id}`, {
     credentials: "include",
@@ -25,7 +25,8 @@ export async function getEventById(
     throw new Error(text || `HTTP ${res.status}`);
   }
   const data = await res.json();
-  if (data.startAt && typeof data.startAt === "string") return data as EventDetail;
+  if (data.startAt && typeof data.startAt === "string")
+    return data as EventDetail;
   return {
     ...data,
     startAt: data.startAt ? new Date(data.startAt).toISOString() : "",
@@ -35,7 +36,7 @@ export async function getEventById(
 
 export async function registerForEvent(
   eventId: string,
-  options?: { signal?: AbortSignal }
+  options?: { signal?: AbortSignal },
 ): Promise<void> {
   const res = await fetch(`${API_BASE}/events/${eventId}/registrations`, {
     method: "POST",
@@ -52,7 +53,7 @@ export async function registerForEvent(
 
 export async function createEvent(
   payload: CreateEventPayload,
-  options?: { signal?: AbortSignal }
+  options?: { signal?: AbortSignal },
 ): Promise<{ id: string }> {
   const res = await fetch(`${API_BASE}/events`, {
     method: "POST",

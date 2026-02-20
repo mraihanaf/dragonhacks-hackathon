@@ -12,12 +12,19 @@ export class AnnouncementsService {
     private readonly notificationService: NotificationService,
   ) {}
 
-  async create(eventId: string, organizerUserId: string, title: string, content: string) {
+  async create(
+    eventId: string,
+    organizerUserId: string,
+    title: string,
+    content: string,
+  ) {
     const organizer = await this.prisma.eventOrganizer.findUnique({
       where: { eventId_userId: { eventId, userId: organizerUserId } },
     });
     if (!organizer) {
-      throw new ORPCError('FORBIDDEN', { message: 'Only organizers can create announcements' });
+      throw new ORPCError('FORBIDDEN', {
+        message: 'Only organizers can create announcements',
+      });
     }
 
     const event = await this.prisma.event.findUnique({

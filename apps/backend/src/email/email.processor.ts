@@ -23,8 +23,7 @@ export class EmailProcessor extends WorkerHost {
           }
         : {}),
     });
-    this.fromAddress =
-      process.env.SES_FROM_ADDRESS ?? 'noreply@pathway.app';
+    this.fromAddress = process.env.SES_FROM_ADDRESS ?? 'noreply@pathway.app';
   }
 
   async process(job: Job<SendEmailJobData>): Promise<void> {

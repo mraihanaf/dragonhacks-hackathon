@@ -44,8 +44,11 @@ export function PhoneSignUpForm() {
     setShowWizard(true);
   };
 
-  const normalizedPhone =
-    phoneNumber.startsWith("+") ? phoneNumber : phoneNumber ? `+${phoneNumber}` : "";
+  const normalizedPhone = phoneNumber.startsWith("+")
+    ? phoneNumber
+    : phoneNumber
+      ? `+${phoneNumber}`
+      : "";
 
   if (showWizard && normalizedPhone) {
     return (
@@ -64,7 +67,8 @@ export function PhoneSignUpForm() {
       <CardHeader>
         <CardTitle>Sign up with phone</CardTitle>
         <CardDescription>
-          Enter your phone number. We&apos;ll send you a one-time code to create your account.
+          Enter your phone number. We&apos;ll send you a one-time code to create
+          your account.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

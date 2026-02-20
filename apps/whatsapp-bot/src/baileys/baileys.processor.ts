@@ -39,16 +39,23 @@ export class BaileysProcessor extends WorkerHost {
       case 'send-message': {
         const parsed = sendMessageSchema.safeParse(job.data);
         if (!parsed.success) {
-          this.logger.warn('send-message job data invalid', parsed.error.flatten());
+          this.logger.warn(
+            'send-message job data invalid',
+            parsed.error.flatten(),
+          );
           return job.remove();
         }
         const data = parsed.data;
         const sock = this.baileysService.sock;
         if (!sock) {
-          this.logger.warn('WhatsApp socket not ready yet, skipping send-message');
+          this.logger.warn(
+            'WhatsApp socket not ready yet, skipping send-message',
+          );
           throw new Error('WhatsApp socket not ready');
         }
-        const jid = data.to.includes('@') ? data.to : data.to + '@s.whatsapp.net';
+        const jid = data.to.includes('@')
+          ? data.to
+          : data.to + '@s.whatsapp.net';
         this.logger.debug(`Sending message to ${jid}`);
         await sock.sendMessage(jid, { text: data.text });
         this.logger.debug('send-message success');

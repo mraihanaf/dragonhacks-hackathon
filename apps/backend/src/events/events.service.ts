@@ -1,8 +1,16 @@
 import { Injectable } from '@nestjs/common';
-import type { EventCategory, EventLocationType, EventType, EventVisibility } from '../@generated/prisma/client';
+import type {
+  EventCategory,
+  EventLocationType,
+  EventType,
+  EventVisibility,
+} from '../@generated/prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { StorageService } from 'src/storage/storage.service';
-import { buildCursorPagination, buildPrismaCursorPaginationArgs } from 'src/common/utils/cursorPagination';
+import {
+  buildCursorPagination,
+  buildPrismaCursorPaginationArgs,
+} from 'src/common/utils/cursorPagination';
 
 @Injectable()
 export class EventsService {
@@ -11,10 +19,14 @@ export class EventsService {
     private readonly storage: StorageService,
   ) {}
 
-  private async resolveBannerUrl(bannerMediaKey: string | null): Promise<string | null> {
+  private async resolveBannerUrl(
+    bannerMediaKey: string | null,
+  ): Promise<string | null> {
     if (!bannerMediaKey) return null;
     try {
-      return await this.storage.getPresignedDownloadUrl({ key: bannerMediaKey });
+      return await this.storage.getPresignedDownloadUrl({
+        key: bannerMediaKey,
+      });
     } catch {
       return null;
     }
@@ -33,7 +45,9 @@ export class EventsService {
     const event = await this.prisma.event.findUnique({
       where: { id },
       include: {
-        eventOrganizers: { include: { user: { select: { id: true, name: true, image: true } } } },
+        eventOrganizers: {
+          include: { user: { select: { id: true, name: true, image: true } } },
+        },
         eventRegistration: {
           include: { user: { select: { id: true, name: true, image: true } } },
         },
@@ -44,13 +58,20 @@ export class EventsService {
     const bannerUrl = await this.resolveBannerUrl(event.bannerMediaKey);
 
     let isOrganizer = false;
-    type RegistrationOutput = { id: string; status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'WAITLIST'; checkedInAt: Date | null; createdAt: Date };
+    type RegistrationOutput = {
+      id: string;
+      status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'WAITLIST';
+      checkedInAt: Date | null;
+      createdAt: Date;
+    };
     let registration: RegistrationOutput | null = null;
 
     if (currentUserId) {
       const org = event.eventOrganizers.find((o) => o.userId === currentUserId);
       isOrganizer = !!org;
-      const reg = event.eventRegistration.find((r) => r.userId === currentUserId);
+      const reg = event.eventRegistration.find(
+        (r) => r.userId === currentUserId,
+      );
       if (reg) {
         registration = {
           id: reg.id,
@@ -102,10 +123,13 @@ export class EventsService {
     const { limit, cursor, ...filters } = params;
     const where = {};
     if (filters.category) Object.assign(where, { category: filters.category });
-    if (filters.visibility) Object.assign(where, { visibility: filters.visibility });
+    if (filters.visibility)
+      Object.assign(where, { visibility: filters.visibility });
     if (filters.type) Object.assign(where, { type: filters.type });
-    if (filters.locationType) Object.assign(where, { locationType: filters.locationType });
-    if (filters.title) Object.assign(where, { name: { contains: filters.title } });
+    if (filters.locationType)
+      Object.assign(where, { locationType: filters.locationType });
+    if (filters.title)
+      Object.assign(where, { name: { contains: filters.title } });
 
     const cursorArgs = buildPrismaCursorPaginationArgs(cursor);
     const take = limit + 1;
@@ -116,14 +140,20 @@ export class EventsService {
       take,
       orderBy: { createdAt: 'desc' },
       include: {
-        eventOrganizers: { include: { user: { select: { id: true, name: true, image: true } } } },
+        eventOrganizers: {
+          include: { user: { select: { id: true, name: true, image: true } } },
+        },
         eventRegistration: {
           include: { user: { select: { id: true, name: true, image: true } } },
         },
       },
     });
 
-    const { items, nextCursor, hasNextPage } = buildCursorPagination(rows, limit, (e) => e.id);
+    const { items, nextCursor, hasNextPage } = buildCursorPagination(
+      rows,
+      limit,
+      (e) => e.id,
+    );
 
     const itemsWithBanner = await Promise.all(
       items.map(async (event) => {
@@ -246,7 +276,10 @@ export class EventsService {
     return true;
   }
 
-  async deleteById(id: string, userId: string): Promise<'deleted' | 'not_found' | 'forbidden'> {
+  async deleteById(
+    id: string,
+    userId: string,
+  ): Promise<'deleted' | 'not_found' | 'forbidden'> {
     const event = await this.prisma.event.findUnique({
       where: { id },
       include: { eventOrganizers: { orderBy: { createdAt: 'asc' } } },
@@ -260,7 +293,7 @@ export class EventsService {
       try {
         await this.storage.deleteObject({ key: event.bannerMediaKey });
       } catch {
-      // s3 wrr
+        // s3 wrr
       }
     }
     await this.prisma.event.delete({ where: { id } });

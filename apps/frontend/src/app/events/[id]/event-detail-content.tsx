@@ -13,12 +13,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { orpc } from "@/lib/orpc";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CopyLinkButton } from "./copy-link-button";
 import { EventDetailRegistration } from "./event-detail-registration";
 import { EventDetailOrganizerView } from "./event-detail-organizer-view";
@@ -120,7 +115,7 @@ export function EventDetailContent({ id }: { id: string }) {
   const query = useQuery(
     orpc.events.getById.queryOptions({
       input: { id },
-    })
+    }),
   );
 
   if (query.isPending) {
@@ -133,10 +128,10 @@ export function EventDetailContent({ id }: { id: string }) {
 
   const data = query.data;
   const event = toEventDetail(data);
-  const organizerName =
-    data.organizers?.[0]?.name ?? undefined;
-  const peopleRegistered: EventPerson[] =
-    Array.isArray(data.peopleRegistered) ? data.peopleRegistered : [];
+  const organizerName = data.organizers?.[0]?.name ?? undefined;
+  const peopleRegistered: EventPerson[] = Array.isArray(data.peopleRegistered)
+    ? data.peopleRegistered
+    : [];
   const goingCount = peopleRegistered.length;
   const displayAttendees = peopleRegistered.slice(0, 2);
   const othersCount = Math.max(0, goingCount - 2);
@@ -284,9 +279,7 @@ export function EventDetailContent({ id }: { id: string }) {
                   </span>
                 </div>
                 <div className="flex flex-col justify-center gap-0.5">
-                  <p className="font-medium">
-                    {formatLongDate(event.startAt)}
-                  </p>
+                  <p className="font-medium">{formatLongDate(event.startAt)}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatTimeRange(event.startAt, event.endAt)}
                     {getTimezoneShort() && ` ${getTimezoneShort()}`}

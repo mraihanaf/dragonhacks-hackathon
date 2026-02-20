@@ -105,11 +105,7 @@ export function OtpVerificationWizard({
           )}
         </CardContent>
         <CardFooter>
-          <Button
-            className="w-full"
-            onClick={handleSendOtp}
-            disabled={loading}
-          >
+          <Button className="w-full" onClick={handleSendOtp} disabled={loading}>
             {loading ? "Sending..." : "Send OTP"}
           </Button>
         </CardFooter>

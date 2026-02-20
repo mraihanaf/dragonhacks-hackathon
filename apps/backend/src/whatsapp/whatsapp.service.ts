@@ -6,9 +6,7 @@ import type { Queue } from 'bullmq';
 export class WhatsappService {
   private readonly logger = new Logger(WhatsappService.name);
 
-  constructor(
-    @InjectQueue('whatsapp') private readonly whatsappQueue: Queue,
-  ) {}
+  constructor(@InjectQueue('whatsapp') private readonly whatsappQueue: Queue) {}
 
   /**
    * Enqueue a WhatsApp message to a phone number or JID.

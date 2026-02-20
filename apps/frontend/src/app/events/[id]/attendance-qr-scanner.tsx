@@ -49,7 +49,7 @@ export function AttendanceQrScanner({
               });
             }
           },
-          () => {}
+          () => {},
         )
         .catch((err: Error) => {
           setScanError(err?.message ?? "Could not start camera");

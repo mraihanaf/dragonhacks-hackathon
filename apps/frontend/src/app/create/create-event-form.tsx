@@ -71,7 +71,7 @@ export function CreateEventForm() {
 
   const update = <K extends keyof typeof form>(
     key: K,
-    value: (typeof form)[K]
+    value: (typeof form)[K],
   ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     setError(null);
@@ -109,7 +109,12 @@ export function CreateEventForm() {
       }
       const startDate = form.startAt ? new Date(form.startAt) : null;
       const endDate = form.endAt ? new Date(form.endAt) : null;
-      if (!startDate || !endDate || isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+      if (
+        !startDate ||
+        !endDate ||
+        isNaN(startDate.getTime()) ||
+        isNaN(endDate.getTime())
+      ) {
         setError("Start and end time are required.");
         setLoading(false);
         return;
@@ -149,7 +154,10 @@ export function CreateEventForm() {
 
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <form onSubmit={handleSubmit} className="grid gap-8 lg:grid-cols-[340px_1fr]">
+      <form
+        onSubmit={handleSubmit}
+        className="grid gap-8 lg:grid-cols-[340px_1fr]"
+      >
         <div className="space-y-4">
           <div
             role="button"
@@ -157,7 +165,7 @@ export function CreateEventForm() {
             onClick={handleCoverClick}
             onKeyDown={(e) => e.key === "Enter" && handleCoverClick()}
             className={cn(
-              "relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-rose-400/30 to-violet-500/30 cursor-pointer transition hover:border-zinc-300 focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:border-white/10 dark:from-rose-600/80 dark:to-violet-700/80 dark:hover:border-white/20"
+              "relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-zinc-200 bg-gradient-to-br from-rose-400/30 to-violet-500/30 cursor-pointer transition hover:border-zinc-300 focus:outline-none focus:ring-2 focus:ring-violet-500/50 dark:border-white/10 dark:from-rose-600/80 dark:to-violet-700/80 dark:hover:border-white/20",
             )}
           >
             <input
@@ -198,7 +206,10 @@ export function CreateEventForm() {
 
         <div className="min-w-0 space-y-6">
           {error && (
-            <p className="rounded-xl bg-red-500/10 px-4 py-2 text-sm text-red-600 dark:text-red-400" role="alert">
+            <p
+              className="rounded-xl bg-red-500/10 px-4 py-2 text-sm text-red-600 dark:text-red-400"
+              role="alert"
+            >
               {error}
             </p>
           )}
@@ -214,7 +225,11 @@ export function CreateEventForm() {
                 className="w-[120px] border-0 bg-transparent py-0 text-sm text-zinc-800 outline-none focus:ring-0 dark:text-zinc-200"
               >
                 {EVENT_VISIBILITY.map((v) => (
-                  <option key={v} value={v} className="bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-200">
+                  <option
+                    key={v}
+                    value={v}
+                    className="bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-200"
+                  >
                     {toLabel(v)}
                   </option>
                 ))}
@@ -287,7 +302,9 @@ export function CreateEventForm() {
               />
             </div>
             <p className="pl-6 text-xs text-zinc-500 dark:text-zinc-400">
-              Paste a meeting link (e.g. Zoom, Google Meet) or a Google Maps link. We&apos;ll automatically detect whether it&apos;s online or in-person.
+              Paste a meeting link (e.g. Zoom, Google Meet) or a Google Maps
+              link. We&apos;ll automatically detect whether it&apos;s online or
+              in-person.
             </p>
           </div>
 
@@ -303,14 +320,18 @@ export function CreateEventForm() {
           </div>
 
           <div className="space-y-4 rounded-2xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-white/10 dark:bg-white/5">
-            <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Event Options</h3>
+            <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+              Event Options
+            </h3>
 
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400">
                 <Tag className="h-4 w-4" />
                 <span className="text-sm">Ticket Price</span>
               </div>
-              <span className="text-sm text-zinc-700 dark:text-zinc-300">Free</span>
+              <span className="text-sm text-zinc-700 dark:text-zinc-300">
+                Free
+              </span>
             </div>
 
             <div className="flex items-center justify-between gap-4">
@@ -325,13 +346,15 @@ export function CreateEventForm() {
                 onClick={() => update("requireApproval", !form.requireApproval)}
                 className={cn(
                   "relative h-6 w-11 shrink-0 rounded-full transition",
-                  form.requireApproval ? "bg-violet-500" : "bg-zinc-300 dark:bg-white/20"
+                  form.requireApproval
+                    ? "bg-violet-500"
+                    : "bg-zinc-300 dark:bg-white/20",
                 )}
               >
                 <span
                   className={cn(
                     "absolute top-1 h-4 w-4 rounded-full bg-white shadow transition left-1",
-                    form.requireApproval && "translate-x-5"
+                    form.requireApproval && "translate-x-5",
                   )}
                 />
               </button>
@@ -357,14 +380,19 @@ export function CreateEventForm() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label className="text-xs text-zinc-500 dark:text-zinc-400">Category</label>
+              <label className="text-xs text-zinc-500 dark:text-zinc-400">
+                Category
+              </label>
               <select
                 value={form.category}
                 onChange={(e) =>
                   update("category", e.target.value as EventCategory)
                 }
                 className={cn(selectClass, "w-full")}
-                style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%239ca3af\' stroke-width=\'2\'%3E%3Cpath d=\'m6 9 6 6 6-6\'/%3E%3C/svg%3E")' }}
+                style={{
+                  backgroundImage:
+                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+                }}
               >
                 {EVENT_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -374,14 +402,17 @@ export function CreateEventForm() {
               </select>
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs text-zinc-500 dark:text-zinc-400">Event type</label>
+              <label className="text-xs text-zinc-500 dark:text-zinc-400">
+                Event type
+              </label>
               <select
                 value={form.type}
-                onChange={(e) =>
-                  update("type", e.target.value as EventType)
-                }
+                onChange={(e) => update("type", e.target.value as EventType)}
                 className={cn(selectClass, "w-full")}
-                style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%239ca3af\' stroke-width=\'2\'%3E%3Cpath d=\'m6 9 6 6 6-6\'/%3E%3C/svg%3E")' }}
+                style={{
+                  backgroundImage:
+                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+                }}
               >
                 {EVENT_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -400,7 +431,12 @@ export function CreateEventForm() {
             >
               {loading ? "Creating..." : "Create Event"}
             </Button>
-            <Button type="button" variant="ghost" className="text-zinc-500 dark:text-zinc-400" asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              className="text-zinc-500 dark:text-zinc-400"
+              asChild
+            >
               <Link href="/discover">Cancel</Link>
             </Button>
           </div>

@@ -77,7 +77,10 @@ declare module '@orpc/nest' {
     ReferenceModule,
     UsersModule,
   ],
-  controllers: [AuthController, ...(process.env.NODE_ENV === 'development' ? [ReferenceController] : []) ],
+  controllers: [
+    AuthController,
+    ...(process.env.NODE_ENV === 'development' ? [ReferenceController] : []),
+  ],
   providers: [AuthService, ReferenceService],
 })
 export class AppModule {}

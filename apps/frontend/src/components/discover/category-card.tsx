@@ -53,20 +53,21 @@ export function CategoryCard({
   count: number;
 }) {
   const meta = CATEGORY_META[category] ?? CATEGORY_META.OTHER;
-  const displayCount = count >= 1000 ? `${(count / 1000).toFixed(1)}K` : String(count);
+  const displayCount =
+    count >= 1000 ? `${(count / 1000).toFixed(1)}K` : String(count);
 
   return (
     <Link
       href={`/discover?category=${category}`}
       className={cn(
         "flex flex-col items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white p-6",
-        "transition-all hover:border-zinc-300 hover:shadow-md dark:border-white/10 dark:bg-zinc-900/50 dark:hover:border-white/20"
+        "transition-all hover:border-zinc-300 hover:shadow-md dark:border-white/10 dark:bg-zinc-900/50 dark:hover:border-white/20",
       )}
     >
       <div
         className={cn(
           "flex h-14 w-14 items-center justify-center rounded-full text-2xl",
-          meta.bg
+          meta.bg,
         )}
       >
         {meta.icon}

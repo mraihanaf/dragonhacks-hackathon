@@ -190,7 +190,9 @@ async function main() {
     },
   });
 
-  console.log('Seed completed: 3 users, 3 events, organizers and registrations.');
+  console.log(
+    'Seed completed: 3 users, 3 events, organizers and registrations.',
+  );
 }
 
 main()

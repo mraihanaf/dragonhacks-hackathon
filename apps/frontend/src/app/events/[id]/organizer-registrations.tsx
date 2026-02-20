@@ -22,9 +22,12 @@ type Props = {
   requireApproval: boolean;
 };
 
-function formatCheckedInAt(checkedInAt: Date | string | null | undefined): string {
+function formatCheckedInAt(
+  checkedInAt: Date | string | null | undefined,
+): string {
   if (!checkedInAt) return "—";
-  const d = typeof checkedInAt === "string" ? new Date(checkedInAt) : checkedInAt;
+  const d =
+    typeof checkedInAt === "string" ? new Date(checkedInAt) : checkedInAt;
   return d.toLocaleString();
 }
 
@@ -37,20 +40,24 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
   const { data, isPending, isError } = useQuery(
     orpc.events.registrations.getAllRegistrationsByEventId.queryOptions({
       input: { eventId, limit: 50 },
-    })
+    }),
   );
 
   const invalidate = () => {
     queryClient.invalidateQueries({
-      queryKey: orpc.events.registrations.getAllRegistrationsByEventId.queryOptions({
-        input: { eventId },
-      }).queryKey,
+      queryKey:
+        orpc.events.registrations.getAllRegistrationsByEventId.queryOptions({
+          input: { eventId },
+        }).queryKey,
     });
   };
 
   const registerAttendanceMutation = useMutation({
     mutationFn: ({ registrationId }: { registrationId: string }) =>
-      client.events.registrations.registerAttandance({ eventId, registrationId }),
+      client.events.registrations.registerAttandance({
+        eventId,
+        registrationId,
+      }),
     onSuccess: () => {
       setActionError(null);
       invalidate();
@@ -62,7 +69,10 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
 
   const unregisterAttendanceMutation = useMutation({
     mutationFn: ({ registrationId }: { registrationId: string }) =>
-      client.events.registrations.unregisterAttandance({ eventId, registrationId }),
+      client.events.registrations.unregisterAttandance({
+        eventId,
+        registrationId,
+      }),
     onSuccess: () => {
       setActionError(null);
       invalidate();
@@ -74,7 +84,10 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
 
   const approveMutation = useMutation({
     mutationFn: ({ registrationId }: { registrationId: string }) =>
-      client.events.registrations.approveRegistration({ eventId, registrationId }),
+      client.events.registrations.approveRegistration({
+        eventId,
+        registrationId,
+      }),
     onSuccess: () => invalidate(),
     onError: (err: { message?: string }) => {
       setActionError(err?.message ?? "Failed to approve");
@@ -83,7 +96,10 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
 
   const rejectMutation = useMutation({
     mutationFn: ({ registrationId }: { registrationId: string }) =>
-      client.events.registrations.rejectRegistration({ eventId, registrationId }),
+      client.events.registrations.rejectRegistration({
+        eventId,
+        registrationId,
+      }),
     onSuccess: () => invalidate(),
     onError: (err: { message?: string }) => {
       setActionError(err?.message ?? "Failed to reject");
@@ -98,7 +114,7 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
   const items: RegistrationItem[] = data?.items ?? [];
   const filtered = search.trim()
     ? items.filter((r) =>
-        r.user.name.toLowerCase().includes(search.trim().toLowerCase())
+        r.user.name.toLowerCase().includes(search.trim().toLowerCase()),
       )
     : items;
   const pendingItems = requireApproval
@@ -125,7 +141,9 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
           <CardTitle className="text-base">Participants</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-destructive">Failed to load participants.</p>
+          <p className="text-sm text-destructive">
+            Failed to load participants.
+          </p>
         </CardContent>
       </Card>
     );
@@ -157,7 +175,9 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
                   <div className="flex gap-2">
                     <Button
                       size="sm"
-                      onClick={() => approveMutation.mutate({ registrationId: r.id })}
+                      onClick={() =>
+                        approveMutation.mutate({ registrationId: r.id })
+                      }
                       disabled={approveMutation.isPending}
                     >
                       <Check className="h-3.5 w-3.5 mr-1" />
@@ -166,7 +186,9 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
                     <Button
                       size="sm"
                       variant="destructive"
-                      onClick={() => rejectMutation.mutate({ registrationId: r.id })}
+                      onClick={() =>
+                        rejectMutation.mutate({ registrationId: r.id })
+                      }
                       disabled={rejectMutation.isPending}
                     >
                       <X className="h-3.5 w-3.5 mr-1" />
@@ -221,7 +243,8 @@ export function OrganizerRegistrations({ eventId, requireApproval }: Props) {
                     <div>
                       <p className="font-medium">{r.user.name}</p>
                       <p className="text-xs text-muted-foreground">
-                        {r.status} · Check-in: {formatCheckedInAt(r.checkedInAt)}
+                        {r.status} · Check-in:{" "}
+                        {formatCheckedInAt(r.checkedInAt)}
                       </p>
                     </div>
                     <div className="flex gap-2">

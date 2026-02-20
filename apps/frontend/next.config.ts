@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  crossOrigin: "anonymous"
+  crossOrigin: "anonymous",
 };
 
 export default nextConfig;

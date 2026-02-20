@@ -6,12 +6,7 @@ import { Megaphone, Plus, Send, Loader2 } from "lucide-react";
 import { orpc } from "@/lib/orpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function timeAgo(dateStr: string | Date) {
   const d = typeof dateStr === "string" ? new Date(dateStr) : dateStr;
@@ -39,7 +34,7 @@ export function AnnouncementsSection({ eventId, isOrganizer }: Props) {
   const announcementsQuery = useQuery(
     orpc.events.announcements.getByEventId.queryOptions({
       input: { eventId },
-    })
+    }),
   );
 
   const createMutation = useMutation(
@@ -54,7 +49,7 @@ export function AnnouncementsSection({ eventId, isOrganizer }: Props) {
         setContent("");
         setShowForm(false);
       },
-    })
+    }),
   );
 
   const items = announcementsQuery.data?.items ?? [];
@@ -108,9 +103,7 @@ export function AnnouncementsSection({ eventId, isOrganizer }: Props) {
                 size="sm"
                 className="gap-1.5"
                 disabled={
-                  !title.trim() ||
-                  !content.trim() ||
-                  createMutation.isPending
+                  !title.trim() || !content.trim() || createMutation.isPending
                 }
                 onClick={() =>
                   createMutation.mutate({ eventId, title, content })
