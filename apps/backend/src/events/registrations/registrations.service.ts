@@ -3,7 +3,10 @@ import { ORPCError } from '@orpc/server';
 import type { RegistrationStatus } from '../../@generated/prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { NotificationService } from 'src/notification/notification.service';
-import { buildCursorPagination, buildPrismaCursorPaginationArgs } from 'src/common/utils/cursorPagination';
+import {
+  buildCursorPagination,
+  buildPrismaCursorPaginationArgs,
+} from 'src/common/utils/cursorPagination';
 
 @Injectable()
 export class RegistrationsService {
@@ -19,7 +22,10 @@ export class RegistrationsService {
     return !!org;
   }
 
-  async register(eventId: string, userId: string): Promise<{ id: string; status: RegistrationStatus }> {
+  async register(
+    eventId: string,
+    userId: string,
+  ): Promise<{ id: string; status: RegistrationStatus }> {
     const event = await this.prisma.event.findUnique({
       where: { id: eventId },
       include: {
@@ -31,20 +37,25 @@ export class RegistrationsService {
     if (!event) throw new ORPCError('NOT_FOUND');
 
     if (event.eventOrganizers.some((o) => o.userId === userId)) {
-      throw new ORPCError('FORBIDDEN', { message: 'Organizers cannot register for their own event' });
+      throw new ORPCError('FORBIDDEN', {
+        message: 'Organizers cannot register for their own event',
+      });
     }
 
     const existing = await this.prisma.eventRegistration.findUnique({
       where: { eventId_userId: { eventId, userId } },
     });
-    if (existing) throw new ORPCError('BAD_REQUEST', { message: 'Already registered' });
+    if (existing)
+      throw new ORPCError('BAD_REQUEST', { message: 'Already registered' });
 
     const approvedCount = event.eventRegistration.length;
     if (approvedCount >= event.capacity && !event.requireApproval) {
       throw new ORPCError('BAD_REQUEST', { message: 'Event at capacity' });
     }
 
-    const status: RegistrationStatus = event.requireApproval ? 'PENDING' : 'APPROVED';
+    const status: RegistrationStatus = event.requireApproval
+      ? 'PENDING'
+      : 'APPROVED';
     const registration = await this.prisma.eventRegistration.create({
       data: { eventId, userId, status },
     });
@@ -66,10 +77,16 @@ export class RegistrationsService {
     if (deleted.count === 0) throw new ORPCError('NOT_FOUND');
 
     // Cancel scheduled reminder
-    await this.notificationService.cancelEventReminder(userId, eventId).catch(() => {});
+    await this.notificationService
+      .cancelEventReminder(userId, eventId)
+      .catch(() => {});
   }
 
-  async registerAttendance(eventId: string, registrationId: string, organizerUserId: string): Promise<void> {
+  async registerAttendance(
+    eventId: string,
+    registrationId: string,
+    organizerUserId: string,
+  ): Promise<void> {
     const reg = await this.prisma.eventRegistration.findFirst({
       where: { id: registrationId, eventId },
     });
@@ -99,7 +116,11 @@ export class RegistrationsService {
     }
   }
 
-  async unregisterAttendance(eventId: string, registrationId: string, organizerUserId: string): Promise<void> {
+  async unregisterAttendance(
+    eventId: string,
+    registrationId: string,
+    organizerUserId: string,
+  ): Promise<void> {
     const reg = await this.prisma.eventRegistration.findFirst({
       where: { id: registrationId, eventId },
     });
@@ -114,7 +135,11 @@ export class RegistrationsService {
     });
   }
 
-  async approveRegistration(eventId: string, registrationId: string, organizerUserId: string): Promise<void> {
+  async approveRegistration(
+    eventId: string,
+    registrationId: string,
+    organizerUserId: string,
+  ): Promise<void> {
     const event = await this.prisma.event.findUnique({
       where: { id: eventId },
       include: { eventRegistration: { where: { status: 'APPROVED' } } },
@@ -128,7 +153,8 @@ export class RegistrationsService {
       where: { id: registrationId, eventId },
     });
     if (!reg) throw new ORPCError('NOT_FOUND');
-    if (reg.status !== 'PENDING' && reg.status !== 'WAITLIST') throw new ORPCError('NOT_FOUND');
+    if (reg.status !== 'PENDING' && reg.status !== 'WAITLIST')
+      throw new ORPCError('NOT_FOUND');
 
     if (event.eventRegistration.length >= event.capacity) {
       throw new ORPCError('BAD_REQUEST', { message: 'Event at capacity' });
@@ -154,7 +180,11 @@ export class RegistrationsService {
       .catch(() => {});
   }
 
-  async rejectRegistration(eventId: string, registrationId: string, organizerUserId: string): Promise<void> {
+  async rejectRegistration(
+    eventId: string,
+    registrationId: string,
+    organizerUserId: string,
+  ): Promise<void> {
     const isOrg = await this.isOrganizer(eventId, organizerUserId);
     if (!isOrg) throw new ORPCError('FORBIDDEN');
 
@@ -162,7 +192,8 @@ export class RegistrationsService {
       where: { id: registrationId, eventId },
     });
     if (!reg) throw new ORPCError('NOT_FOUND');
-    if (reg.status !== 'PENDING' && reg.status !== 'WAITLIST') throw new ORPCError('NOT_FOUND');
+    if (reg.status !== 'PENDING' && reg.status !== 'WAITLIST')
+      throw new ORPCError('NOT_FOUND');
 
     await this.prisma.eventRegistration.update({
       where: { id: registrationId },
@@ -170,7 +201,12 @@ export class RegistrationsService {
     });
   }
 
-  async getAllRegistrationsByEventId(eventId: string, organizerUserId: string, cursor?: string, limit = 20) {
+  async getAllRegistrationsByEventId(
+    eventId: string,
+    organizerUserId: string,
+    cursor?: string,
+    limit = 20,
+  ) {
     const isOrg = await this.isOrganizer(eventId, organizerUserId);
     if (!isOrg) throw new ORPCError('FORBIDDEN');
 
@@ -187,7 +223,11 @@ export class RegistrationsService {
       },
     });
 
-    const { items, nextCursor, hasNextPage } = buildCursorPagination(rows, limit, (r) => r.id);
+    const { items, nextCursor, hasNextPage } = buildCursorPagination(
+      rows,
+      limit,
+      (r) => r.id,
+    );
 
     return {
       items: items.map((r) => ({

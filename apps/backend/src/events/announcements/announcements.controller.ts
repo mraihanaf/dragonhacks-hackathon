@@ -24,9 +24,10 @@ export class AnnouncementsController {
 
   @Implement(contract.events.announcements.getByEventId)
   async getByEventId() {
-    return implement(contract.events.announcements.getByEventId)
-      .handler(async ({ input }) => {
+    return implement(contract.events.announcements.getByEventId).handler(
+      async ({ input }) => {
         return this.announcementsService.getByEventId(input.eventId);
-      });
+      },
+    );
   }
 }

@@ -11,8 +11,6 @@ export default function Home() {
       <div className="animate-mesh-gradient-light pointer-events-none absolute inset-0 z-0 opacity-80 dark:hidden" />
       <div className="animate-mesh-gradient-dark pointer-events-none absolute inset-0 z-0 hidden opacity-80 dark:block" />
 
-    
-
       <header className="z-20 shrink-0 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
         <PathwayLogo />
         <div className="flex items-center gap-3 md:gap-8">
@@ -76,7 +74,7 @@ export default function Home() {
       </main>
 
       <footer className="shrink-0 border-t border-zinc-100 py-4 dark:border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 md:flex-row">    
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
           <p className="text-xs text-zinc-500 opacity-50 dark:text-zinc-400">
             © 2026 Dragonhacks Hackathon
           </p>

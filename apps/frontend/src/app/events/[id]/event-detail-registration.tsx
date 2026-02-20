@@ -47,7 +47,8 @@ export function EventDetailRegistration({
 
   const invalidate = () => {
     queryClient.invalidateQueries({
-      queryKey: orpc.events.getById.queryOptions({ input: { id: eventId } }).queryKey,
+      queryKey: orpc.events.getById.queryOptions({ input: { id: eventId } })
+        .queryKey,
     });
     onRegistrationChange?.();
   };

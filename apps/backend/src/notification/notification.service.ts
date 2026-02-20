@@ -50,21 +50,28 @@ export class NotificationService {
           body: payload.body,
           html: payload.html,
         })
-        .catch((err) => this.logger.error(`Failed to queue email for ${userId}`, err));
+        .catch((err) =>
+          this.logger.error(`Failed to queue email for ${userId}`, err),
+        );
     }
 
     // WhatsApp
     if (user.phoneNumber && payload.whatsappText) {
       await this.whatsappService
         .sendMessage(user.phoneNumber, payload.whatsappText)
-        .catch((err) => this.logger.error(`Failed to queue WhatsApp for ${userId}`, err));
+        .catch((err) =>
+          this.logger.error(`Failed to queue WhatsApp for ${userId}`, err),
+        );
     }
   }
 
   /**
    * Notify multiple users at once (e.g. all registrants of an event).
    */
-  async notifyUsers(userIds: string[], payload: NotifyUserPayload): Promise<void> {
+  async notifyUsers(
+    userIds: string[],
+    payload: NotifyUserPayload,
+  ): Promise<void> {
     await Promise.allSettled(userIds.map((id) => this.notifyUser(id, payload)));
   }
 

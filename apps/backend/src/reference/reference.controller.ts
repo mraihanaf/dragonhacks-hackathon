@@ -9,7 +9,9 @@ export class ReferenceController {
   @Get()
   @Header('Content-Type', 'text/html')
   scalar(@Req() req: Request) {
-    const protocol = (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() || 'http';
+    const protocol =
+      (req.headers['x-forwarded-proto'] as string)?.split(',')[0]?.trim() ||
+      'http';
     const host = req.headers['host'] ?? 'localhost:3000';
     const baseHref = `${protocol}://${host}/`;
     return `

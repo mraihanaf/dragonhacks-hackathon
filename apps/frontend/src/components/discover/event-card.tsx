@@ -9,12 +9,10 @@ import type { EventItem } from "@/types/events";
 const TYPE_STYLES: Record<string, string> = {
   SEMINAR:
     "bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300",
-  WORKSHOP:
-    "bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300",
+  WORKSHOP: "bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300",
   COMPETITION:
     "bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300",
-  BOOTCAMP:
-    "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300",
+  BOOTCAMP: "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300",
 };
 
 export function EventCard({ event }: { event: EventItem }) {
@@ -29,7 +27,7 @@ export function EventCard({ event }: { event: EventItem }) {
       href={`/events/${event.id}`}
       className={cn(
         "group flex gap-4 rounded-2xl border border-zinc-200/80 bg-white p-4",
-        "shadow-sm transition-all hover:border-zinc-300 hover:shadow-md dark:border-white/10 dark:bg-zinc-900/50 dark:hover:border-white/20"
+        "shadow-sm transition-all hover:border-zinc-300 hover:shadow-md dark:border-white/10 dark:bg-zinc-900/50 dark:hover:border-white/20",
       )}
     >
       {/* Thumb */}
@@ -53,7 +51,7 @@ export function EventCard({ event }: { event: EventItem }) {
           <span
             className={cn(
               "inline-flex rounded-full px-2.5 py-1 text-xs font-medium",
-              typeStyle
+              typeStyle,
             )}
           >
             {event.type}

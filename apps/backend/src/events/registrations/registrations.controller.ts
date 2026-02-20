@@ -13,7 +13,10 @@ export class RegistrationsController {
     return implement(contract.events.registrations.register)
       .use(protectedRoute)
       .handler(async ({ context, input }) => {
-        return this.registrationsService.register(input.eventId, context.session!.user.id);
+        return this.registrationsService.register(
+          input.eventId,
+          context.session!.user.id,
+        );
       });
   }
 
@@ -22,7 +25,10 @@ export class RegistrationsController {
     return implement(contract.events.registrations.unregister)
       .use(protectedRoute)
       .handler(async ({ context, input }) => {
-        await this.registrationsService.unregister(input.eventId, context.session!.user.id);
+        await this.registrationsService.unregister(
+          input.eventId,
+          context.session!.user.id,
+        );
       });
   }
 

@@ -203,9 +203,7 @@ export function EventDetailOrganizerView({
                   </span>
                 </div>
                 <div className="flex flex-col justify-center gap-0.5">
-                  <p className="font-medium">
-                    {formatLongDate(event.startAt)}
-                  </p>
+                  <p className="font-medium">{formatLongDate(event.startAt)}</p>
                   <p className="text-sm text-muted-foreground">
                     {formatTimeRange(event.startAt, event.endAt)}
                     {getTimezoneShort() && ` ${getTimezoneShort()}`}

@@ -32,7 +32,7 @@ function Dialog({
       className={cn(
         "fixed inset-0 z-50 w-full max-w-lg rounded-2xl border border-zinc-200 bg-white p-0 shadow-xl dark:border-zinc-700 dark:bg-zinc-900",
         "m-auto max-h-[calc(100dvh-2rem)] [&::backdrop]:bg-black/50",
-        className
+        className,
       )}
       {...props}
     >
@@ -41,16 +41,8 @@ function Dialog({
   );
 }
 
-function DialogContent({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
-  return (
-    <div
-      className={cn("p-6 sm:p-8", className)}
-      {...props}
-    />
-  );
+function DialogContent({ className, ...props }: React.ComponentProps<"div">) {
+  return <div className={cn("p-6 sm:p-8", className)} {...props} />;
 }
 
 export { Dialog, DialogContent };

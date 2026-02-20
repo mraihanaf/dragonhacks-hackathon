@@ -11,7 +11,8 @@ export default async function DiscoverPage({
 }) {
   const params = await searchParams;
   const category =
-    params.category && EVENT_CATEGORIES.includes(params.category as EventCategory)
+    params.category &&
+    EVENT_CATEGORIES.includes(params.category as EventCategory)
       ? (params.category as EventCategory)
       : undefined;
   const title = params.title?.trim() || undefined;
@@ -36,8 +37,8 @@ export default async function DiscoverPage({
             Discover Events
           </h1>
           <p className="max-w-2xl text-base text-zinc-500 dark:text-zinc-400">
-            Explore popular events and competitions, browse by category, or check
-            out community workshops happening this week.
+            Explore popular events and competitions, browse by category, or
+            check out community workshops happening this week.
           </p>
         </section>
 
@@ -50,13 +51,22 @@ export default async function DiscoverPage({
             © 2026 Dragonhacks Hackathon
           </p>
           <div className="flex gap-6 text-xs text-zinc-500 dark:text-zinc-400">
-            <Link href="#" className="hover:text-zinc-900 dark:hover:text-zinc-200">
+            <Link
+              href="#"
+              className="hover:text-zinc-900 dark:hover:text-zinc-200"
+            >
               Privacy
             </Link>
-            <Link href="#" className="hover:text-zinc-900 dark:hover:text-zinc-200">
+            <Link
+              href="#"
+              className="hover:text-zinc-900 dark:hover:text-zinc-200"
+            >
               Terms
             </Link>
-            <Link href="#" className="hover:text-zinc-900 dark:hover:text-zinc-200">
+            <Link
+              href="#"
+              className="hover:text-zinc-900 dark:hover:text-zinc-200"
+            >
               Support
             </Link>
           </div>

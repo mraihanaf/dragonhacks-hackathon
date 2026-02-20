@@ -2,7 +2,10 @@ import { Processor, WorkerHost } from '@nestjs/bullmq';
 import { Logger } from '@nestjs/common';
 import { Job } from 'bullmq';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { NotificationService, type EventReminderJobData } from './notification.service';
+import {
+  NotificationService,
+  type EventReminderJobData,
+} from './notification.service';
 
 @Processor('notification')
 export class NotificationProcessor extends WorkerHost {
@@ -61,6 +64,8 @@ export class NotificationProcessor extends WorkerHost {
       whatsappText,
     });
 
-    this.logger.debug(`event-reminder sent for user=${userId} event=${eventId}`);
+    this.logger.debug(
+      `event-reminder sent for user=${userId} event=${eventId}`,
+    );
   }
 }

@@ -79,14 +79,17 @@ export class AuthService implements OnModuleInit {
     this.logger.debug(`OTP job queued for ${phoneNumber}`);
   }
 
-  private async sendWelcomeNotification(userId: string, name: string): Promise<void> {
+  private async sendWelcomeNotification(
+    userId: string,
+    name: string,
+  ): Promise<void> {
     const displayName = name || 'there';
     await this.notificationService.notifyUser(userId, {
       subject: 'Welcome to Pathway!',
       body: [
         `Hi ${displayName},`,
         '',
-        'Welcome to Pathway! We\'re excited to have you on board.',
+        "Welcome to Pathway! We're excited to have you on board.",
         '',
         'Discover workshops, hackathons, and networking events tailored for students.',
         'Build your portfolio and meet your future co-founders today.',

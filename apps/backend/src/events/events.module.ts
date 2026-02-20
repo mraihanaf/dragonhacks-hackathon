@@ -8,7 +8,13 @@ import { PrismaModule } from 'src/prisma/prisma.module';
 import { StorageModule } from 'src/storage/storage.module';
 
 @Module({
-  imports: [AnnouncementsModule, RegistrationsModule, OrganizersModule, PrismaModule, StorageModule],
+  imports: [
+    AnnouncementsModule,
+    RegistrationsModule,
+    OrganizersModule,
+    PrismaModule,
+    StorageModule,
+  ],
   providers: [EventsService],
   controllers: [EventsController],
 })

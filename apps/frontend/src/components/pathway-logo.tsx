@@ -20,13 +20,13 @@ export function PathwayLogo({
       href="/"
       className={cn(
         "flex items-center gap-1 font-bold tracking-tight text-zinc-900 dark:text-white",
-        className
+        className,
       )}
     >
       <span
         className={cn(
           "bg-gradient-to-r from-zinc-800 to-zinc-500 bg-clip-text text-transparent dark:from-white dark:to-zinc-400",
-          size === "default" ? "text-xl" : "text-lg"
+          size === "default" ? "text-xl" : "text-lg",
         )}
       >
         pathway

@@ -42,7 +42,7 @@ export function EventSettingsForm({ eventId }: Props) {
   const [error, setError] = useState<string | null>(null);
 
   const { data, isPending, isError } = useQuery(
-    orpc.events.getById.queryOptions({ input: { id: eventId } })
+    orpc.events.getById.queryOptions({ input: { id: eventId } }),
   );
 
   const updateMutation = useMutation({
@@ -63,7 +63,8 @@ export function EventSettingsForm({ eventId }: Props) {
     }) => client.events.updateById(input),
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: orpc.events.getById.queryOptions({ input: { id: eventId } }).queryKey,
+        queryKey: orpc.events.getById.queryOptions({ input: { id: eventId } })
+          .queryKey,
       });
       router.push(`/events/${eventId}`);
     },
@@ -92,15 +93,15 @@ export function EventSettingsForm({ eventId }: Props) {
       toDatetimeLocal(
         typeof data.startAt === "string"
           ? data.startAt
-          : (data.startAt as Date).toISOString()
-      )
+          : (data.startAt as Date).toISOString(),
+      ),
     );
     setEndAt(
       toDatetimeLocal(
         typeof data.endAt === "string"
           ? data.endAt
-          : (data.endAt as Date).toISOString()
-      )
+          : (data.endAt as Date).toISOString(),
+      ),
     );
     setLocationUrl(data.locationUrl);
     setLocationType(data.locationType as LocationType);
@@ -243,7 +244,9 @@ export function EventSettingsForm({ eventId }: Props) {
               <label className="text-sm font-medium">Location type</label>
               <select
                 value={locationType}
-                onChange={(e) => setLocationType(e.target.value as LocationType)}
+                onChange={(e) =>
+                  setLocationType(e.target.value as LocationType)
+                }
                 className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               >
                 {LOCATION_TYPES.map((t) => (
@@ -279,7 +282,9 @@ export function EventSettingsForm({ eventId }: Props) {
               <label className="text-sm font-medium">Visibility</label>
               <select
                 value={visibility}
-                onChange={(e) => setVisibility(e.target.value as EventVisibility)}
+                onChange={(e) =>
+                  setVisibility(e.target.value as EventVisibility)
+                }
                 className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
               >
                 {EVENT_VISIBILITY.map((v) => (

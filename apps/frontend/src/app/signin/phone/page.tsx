@@ -24,7 +24,11 @@ export default async function SignInPhonePage({
       <PhoneSignInForm callbackUrl={callbackUrl} />
       <p className="text-sm text-zinc-500 dark:text-zinc-400">
         <Link
-          href={callbackUrl !== "/discover" ? `/signin?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/signin"}
+          href={
+            callbackUrl !== "/discover"
+              ? `/signin?callbackUrl=${encodeURIComponent(callbackUrl)}`
+              : "/signin"
+          }
           className="font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-white"
         >
           Back to sign in

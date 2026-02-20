@@ -25,14 +25,21 @@ function toEventItem(item: {
   visibility: string;
   category: string;
   type: string;
-  peopleRegistered: { id: string; name: string; profilePictureUrl?: string | null }[];
+  peopleRegistered: {
+    id: string;
+    name: string;
+    profilePictureUrl?: string | null;
+  }[];
   organizers: { id: string; name: string; profilePictureUrl?: string | null }[];
 }): EventItem {
   return {
     ...item,
     startAt:
-      typeof item.startAt === "string" ? item.startAt : item.startAt.toISOString(),
-    endAt: typeof item.endAt === "string" ? item.endAt : item.endAt.toISOString(),
+      typeof item.startAt === "string"
+        ? item.startAt
+        : item.startAt.toISOString(),
+    endAt:
+      typeof item.endAt === "string" ? item.endAt : item.endAt.toISOString(),
     locationType: item.locationType as EventItem["locationType"],
     category: item.category as EventItem["category"],
     type: item.type as EventItem["type"],
@@ -53,13 +60,13 @@ export function DiscoverEvents({
         title: title || undefined,
         limit: 20,
       },
-    })
+    }),
   );
 
   const countsQuery = useQuery(
     orpc.events.getAll.queryOptions({
       input: { limit: 50 },
-    })
+    }),
   );
 
   const categoryCounts = EVENT_CATEGORIES.reduce<Record<EventCategory, number>>(
@@ -68,7 +75,7 @@ export function DiscoverEvents({
       acc[cat] = items.filter((e) => e.category === cat).length;
       return acc;
     },
-    {} as Record<EventCategory, number>
+    {} as Record<EventCategory, number>,
   );
 
   if (listQuery.isPending) {

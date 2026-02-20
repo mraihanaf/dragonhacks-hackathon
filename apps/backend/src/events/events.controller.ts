@@ -18,29 +18,38 @@ export class EventsController {
 
   @Implement(contract.events.getById)
   async getById() {
-    return implement(contract.events.getById).handler(async ({ context, input }) => {
-      const session = await auth.api.getSession({ headers: context.request.headers });
-      const currentUserId = session?.user?.id;
-      const result = await this.eventsService.getById(input.id, currentUserId);
-      if (!result) throw new ORPCError('NOT_FOUND');
-      return result;
-    });
+    return implement(contract.events.getById).handler(
+      async ({ context, input }) => {
+        const session = await auth.api.getSession({
+          headers: context.request.headers,
+        });
+        const currentUserId = session?.user?.id;
+        const result = await this.eventsService.getById(
+          input.id,
+          currentUserId,
+        );
+        if (!result) throw new ORPCError('NOT_FOUND');
+        return result;
+      },
+    );
   }
 
   @Implement(contract.events.getAll)
   async getAll() {
-    return implement(contract.events.getAll).handler(async ({ context, input }) => {
-      const limit = input.limit ?? 20;
-      return this.eventsService.getAll({
-        category: input.category,
-        visibility: input.visibility,
-        type: input.type,
-        title: input.title,
-        locationType: input.locationType,
-        limit,
-        cursor: input.cursor,
-      });
-    });
+    return implement(contract.events.getAll).handler(
+      async ({ context, input }) => {
+        const limit = input.limit ?? 20;
+        return this.eventsService.getAll({
+          category: input.category,
+          visibility: input.visibility,
+          type: input.type,
+          title: input.title,
+          locationType: input.locationType,
+          limit,
+          cursor: input.cursor,
+        });
+      },
+    );
   }
 
   @Implement(contract.events.create)
@@ -49,9 +58,12 @@ export class EventsController {
       .use(protectedRoute)
       .handler(async ({ context, input }) => {
         if (input.startAt >= input.endAt) {
-          throw new ORPCError('BAD_REQUEST', { message: 'startAt must be before endAt' });
+          throw new ORPCError('BAD_REQUEST', {
+            message: 'startAt must be before endAt',
+          });
         }
-        const locationType = input.locationType ?? detectLocationTypeFromUrl(input.locationUrl);
+        const locationType =
+          input.locationType ?? detectLocationTypeFromUrl(input.locationUrl);
         await this.eventsService.create(context.session!.user.id, {
           ...input,
           locationType: locationType as 'ONLINE' | 'OFFLINE',
@@ -65,7 +77,11 @@ export class EventsController {
       .use(protectedRoute)
       .handler(async ({ context, input }) => {
         const { id, ...data } = input;
-        const updated = await this.eventsService.updateById(id, context.session!.user.id, data);
+        const updated = await this.eventsService.updateById(
+          id,
+          context.session!.user.id,
+          data,
+        );
         if (!updated) throw new ORPCError('FORBIDDEN');
       });
   }
@@ -75,7 +91,10 @@ export class EventsController {
     return implement(contract.events.deleteById)
       .use(protectedRoute)
       .handler(async ({ context, input }) => {
-        const result = await this.eventsService.deleteById(input.id, context.session!.user.id);
+        const result = await this.eventsService.deleteById(
+          input.id,
+          context.session!.user.id,
+        );
         if (result === 'not_found') throw new ORPCError('NOT_FOUND');
         if (result === 'forbidden') throw new ORPCError('FORBIDDEN');
       });
@@ -87,7 +106,9 @@ export class EventsController {
       .use(protectedRoute)
       .handler(async ({ context, input }) => {
         const key = `events/banners/${randomUUID()}`;
-        const uploadUrl = await this.storageService.getPresignedUploadUrl({ key });
+        const uploadUrl = await this.storageService.getPresignedUploadUrl({
+          key,
+        });
         return { uploadUrl, key };
       });
   }
